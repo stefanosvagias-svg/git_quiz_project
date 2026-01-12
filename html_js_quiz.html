@@ -6,45 +6,40 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: #f4f4f4;
+            background: #00BFFF;
             padding: 20px;
         }
         .quiz-container {
-            background: white;
+            background: #8B0000;
             padding: 20px;
-            max-width: 600px;
+            max-width: 500px;
             margin: auto;
             border-radius: 8px;
         }
-        h2 {
-            margin-bottom: 10px;
-        }
-        .question {
-            margin-bottom: 15px;
-        }
         button {
             padding: 10px 15px;
+            margin-top: 10px;
             background: #007acc;
             color: white;
             border: none;
             border-radius: 5px;
             cursor: pointer;
         }
-        button:hover {
-            background: #005fa3;
+        button:disabled {
+            background: gray;
         }
         #result {
-            margin-top: 20px;
             font-weight: bold;
+            margin-top: 15px;
         }
     </style>
 </head>
 <body>
 
 <div class="quiz-container">
-    <h2>Quiz: Git Commands</h2>
-    <div id="quiz"></div>
-    <button onclick="submitQuiz()">Υποβολή</button>
+    <h2 id="question-title"></h2>
+    <form id="options"></form>
+    <button id="nextBtn" onclick="nextQuestion()">Επόμενη</button>
     <div id="result"></div>
 </div>
 
@@ -66,7 +61,7 @@ const questions = [
         answer: 2
     },
     {
-        q: "Ποια εντολή αποθηκεύει τις αλλαγές στο repository;",
+        q: "Ποια εντολή αποθηκεύει τις αλλαγές;",
         options: ["git save", "git commit", "git push", "git store"],
         answer: 1
     },
@@ -76,9 +71,9 @@ const questions = [
         answer: 2
     },
     {
-        q: "Ποια εντολή κατεβάζει αλλαγές από το remote repository;",
-        options: ["git clone", "git fetch", "git pull", "git update"],
-        answer: 2
+        q: "Ποια εντολή κατεβάζει αλλαγές από remote και τις συγχωνεύει;",
+        options: ["git fetch", "git pull", "git clone", "git merge"],
+        answer: 1
     },
     {
         q: "Ποια εντολή δημιουργεί νέο branch;",
@@ -87,8 +82,8 @@ const questions = [
     },
     {
         q: "Ποια εντολή αλλάζει branch;",
-        options: ["git move", "git switch", "git checkout", "και οι δύο β και γ"],
-        answer: 3
+        options: ["git switch", "git checkout", "και οι δύο", "καμία"],
+        answer: 2
     },
     {
         q: "Ποια εντολή δείχνει το ιστορικό των commits;",
@@ -102,33 +97,49 @@ const questions = [
     }
 ];
 
-const quizDiv = document.getElementById("quiz");
+let currentQuestion = 0;
+let score = 0;
 
-questions.forEach((question, index) => {
-    let html = `<div class="question">
-        <p>${index + 1}. ${question.q}</p>`;
-    question.options.forEach((opt, i) => {
-        html += `
+function loadQuestion() {
+    const q = questions[currentQuestion];
+    document.getElementById("question-title").innerText =
+        `Ερώτηση ${currentQuestion + 1}: ${q.q}`;
+
+    const optionsForm = document.getElementById("options");
+    optionsForm.innerHTML = "";
+
+    q.options.forEach((opt, index) => {
+        optionsForm.innerHTML += `
             <label>
-                <input type="radio" name="q${index}" value="${i}">
+                <input type="radio" name="option" value="${index}">
                 ${opt}
             </label><br>`;
     });
-    html += `</div>`;
-    quizDiv.innerHTML += html;
-});
-
-function submitQuiz() {
-    let score = 0;
-    questions.forEach((question, index) => {
-        const selected = document.querySelector(`input[name="q${index}"]:checked`);
-        if (selected && parseInt(selected.value) === question.answer) {
-            score++;
-        }
-    });
-    document.getElementById("result").innerText =
-        `Σκορ: ${score} / ${questions.length}`;
 }
+
+function nextQuestion() {
+    const selected = document.querySelector('input[name="option"]:checked');
+    if (!selected) {
+        alert("Διάλεξε μια απάντηση!");
+        return;
+    }
+
+    if (parseInt(selected.value) === questions[currentQuestion].answer) {
+        score++;
+    }
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        loadQuestion();
+    } else {
+        document.querySelector(".quiz-container").innerHTML =
+            `<h2>Τέλος Quiz</h2>
+             <p id="result">Σκορ: ${score} / ${questions.length}</p>`;
+    }
+}
+
+loadQuestion();
 </script>
 
 </body>
