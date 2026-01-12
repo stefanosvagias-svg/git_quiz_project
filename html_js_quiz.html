@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <title>Git Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        .quiz-container {
+            background: white;
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 8px;
+        }
+        h2 {
+            margin-bottom: 10px;
+        }
+        .question {
+            margin-bottom: 15px;
+        }
+        button {
+            padding: 10px 15px;
+            background: #007acc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #005fa3;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h2>Quiz: Git Commands</h2>
+    <div id="quiz"></div>
+    <button onclick="submitQuiz()">Υποβολή</button>
+    <div id="result"></div>
+</div>
+
+<script>
+const questions = [
+    {
+        q: "Ποια εντολή αρχικοποιεί ένα νέο git repository;",
+        options: ["git start", "git init", "git new", "git create"],
+        answer: 1
+    },
+    {
+        q: "Ποια εντολή δείχνει την κατάσταση των αρχείων;",
+        options: ["git log", "git status", "git check", "git info"],
+        answer: 1
+    },
+    {
+        q: "Ποια εντολή προσθέτει αρχεία στο staging area;",
+        options: ["git push", "git commit", "git add", "git stage"],
+        answer: 2
+    },
+    {
+        q: "Ποια εντολή αποθηκεύει τις αλλαγές στο repository;",
+        options: ["git save", "git commit", "git push", "git store"],
+        answer: 1
+    },
+    {
+        q: "Ποια εντολή στέλνει τα commits στο remote repository;",
+        options: ["git upload", "git send", "git push", "git pull"],
+        answer: 2
+    },
+    {
+        q: "Ποια εντολή κατεβάζει αλλαγές από το remote repository;",
+        options: ["git clone", "git fetch", "git pull", "git update"],
+        answer: 2
+    },
+    {
+        q: "Ποια εντολή δημιουργεί νέο branch;",
+        options: ["git branch <name>", "git checkout <name>", "git new <name>", "git create <name>"],
+        answer: 0
+    },
+    {
+        q: "Ποια εντολή αλλάζει branch;",
+        options: ["git move", "git switch", "git checkout", "και οι δύο β και γ"],
+        answer: 3
+    },
+    {
+        q: "Ποια εντολή δείχνει το ιστορικό των commits;",
+        options: ["git history", "git commits", "git log", "git status"],
+        answer: 2
+    },
+    {
+        q: "Ποια εντολή κατεβάζει ένα repository για πρώτη φορά;",
+        options: ["git pull", "git init", "git fetch", "git clone"],
+        answer: 3
+    }
+];
+
+const quizDiv = document.getElementById("quiz");
+
+questions.forEach((question, index) => {
+    let html = `<div class="question">
+        <p>${index + 1}. ${question.q}</p>`;
+    question.options.forEach((opt, i) => {
+        html += `
+            <label>
+                <input type="radio" name="q${index}" value="${i}">
+                ${opt}
+            </label><br>`;
+    });
+    html += `</div>`;
+    quizDiv.innerHTML += html;
+});
+
+function submitQuiz() {
+    let score = 0;
+    questions.forEach((question, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (selected && parseInt(selected.value) === question.answer) {
+            score++;
+        }
+    });
+    document.getElementById("result").innerText =
+        `Σκορ: ${score} / ${questions.length}`;
+}
+</script>
+
+</body>
+</html>
